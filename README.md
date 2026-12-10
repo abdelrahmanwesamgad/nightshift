@@ -28,10 +28,12 @@ drafts a config for you to check.
 Start a new Claude Code session in your project, then:
 
 ```
-/loop /nightshift
+/loop run the nightshift skill
 ```
 
 `/loop` with no interval lets Claude pace itself and keep going. On its own, `/nightshift` runs one cycle and stops.
+In the terminal CLI `/loop /nightshift` also works. The desktop app won't accept a slash command inside another one,
+so there you use plain words after `/loop`, as above.
 Keep the machine awake and plugged in.
 
 ## Deploy modes: start with `none`

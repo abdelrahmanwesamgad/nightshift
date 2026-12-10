@@ -1,13 +1,13 @@
 ---
 name: nightshift
-description: Overnight autonomous shift for Claude Code while you sleep. Asks everything it needs from you once at kickoff, then works all night down a fixed order (finish plans, then fix bugs, then improve), deploys through a snapshot/test/smoke-test/rollback routine, and leaves a 2-minute morning report. Project details live in NIGHTSHIFT.md. Only run it when the user types /nightshift or /loop /nightshift; never start it on your own. Run with `/loop /nightshift`.
+description: Overnight autonomous shift for Claude Code while you sleep. Asks everything it needs from you once at kickoff, then works all night down a fixed order (finish plans, then fix bugs, then improve), deploys through a snapshot/test/smoke-test/rollback routine, and leaves a 2-minute morning report. Project details live in NIGHTSHIFT.md. Only run it when the user types /nightshift or a /loop that asks for it (e.g. "/loop run the nightshift skill"); never start it on your own. Run with `/loop run the nightshift skill`.
 ---
 
 # Night shift
 
 The owner is going to sleep. At kickoff, ask everything you need from them in one go. After that, keep working all night: never stop to ask what's next and never wait for a reply. Each run of this skill is one cycle; `/loop` starts the next one.
 
-If you weren't started through `/loop`, say once at the end: "Run `/loop /nightshift` to keep this going all night."
+If you weren't started through `/loop`, say once at the end: "Run `/loop run the nightshift skill` to keep this going all night."
 
 ## Config
 
