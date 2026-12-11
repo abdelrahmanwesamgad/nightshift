@@ -20,9 +20,9 @@ Words used below: **report** = the morning report file from the config (default 
 How to tell: the report has no "Shift started: <today's date>" line. Then, BEFORE any other work:
 1. **Preflight**, quickly, and fix whatever you can yourself: everything in the config's kickoff checks, plus: server access works, tests run, git is clean enough to snapshot, disk space, and the machine will stay awake (on macOS: `pmset -g assertions`).
 2. **Collect everything only the owner can do**, in one go: logins or 2FA codes, approvals, missing credentials or test data, decisions, and every item left under "Needs you" from the last report. Also anything you can already see the queue will need tonight.
-3. **Ask once, as one short numbered list**: what to do, where, and why each one matters. Then WAIT for the owner's answer. This is the only time in the night you wait.
-4. Write "Shift started: <date time>" and what the owner did or skipped to the report. Anything skipped goes under "Needs you" and its work gets skipped until morning.
-If there's nothing to ask, say "Nothing needed from you, starting now", write the line and go.
+3. **Ask once, as one short numbered list**: what to do, where, and why each one matters. The LAST item is always: "How long should I wait between cycles? (e.g. 1m, 5m, 15m)". Then WAIT for the owner's answer. This is the only time in the night you wait.
+4. Write "Shift started: <date time>", "Wait: <the owner's answer>" (if they didn't give one, use 1m), and what the owner did or skipped to the report. Anything skipped goes under "Needs you" and its work gets skipped until morning.
+If there's nothing else to ask, still ask the wait question alone, then write the lines and go.
 
 After kickoff: never ask again and never wait. New things that need the owner go under "Needs you".
 
@@ -103,3 +103,5 @@ Update the item's handoff, then the report:
 - **Next:** what the next cycle will pick up.
 
 Keep the report short enough to read in 2 minutes.
+
+**Then schedule the next cycle using the owner's wait**, read from tonight's "Wait:" line in the report. When running under self-paced `/loop`, call ScheduleWakeup with exactly that delay in seconds (minimum 60, maximum 3600), even when there's nothing to watch. Ignore the tool's usual 20 to 30 minute default for idle ticks: the owner chose the wait. If `/loop` was started with a fixed interval (e.g. `/loop 5m ...`), that interval wins and you don't schedule anything.
