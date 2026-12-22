@@ -17,7 +17,7 @@ Words used below: **report** = the morning report file from the config (default 
 
 ## Kickoff: first cycle of the night only (the owner is still awake)
 
-How to tell: run `date`, then find the latest "Shift started:" line in the report. Less than 14 hours old means the shift is still running, even if midnight has passed: skip kickoff. No such line, or an older one, means a new shift. Then, BEFORE any other work:
+How to tell: kick off only when the owner has just started the shift, meaning this conversation shows no earlier cycle of it, or the owner stopped the last one and has now started it again. If the conversation (or its summary) shows a cycle already ran and the owner didn't stop the loop, the shift is still running, however many hours it has lasted: skip kickoff. Midnight, a restart, a usage-limit pause or an account switch is not a new shift. Then, BEFORE any other work:
 1. **Preflight**, quickly, and fix whatever you can yourself: everything in the config's kickoff checks, plus: server access works, tests run, git is clean enough to snapshot, disk space, and the machine will stay awake (on macOS: `pmset -g assertions`).
 2. **Collect everything only the owner can do**, in one go: logins or 2FA codes, approvals, missing credentials or test data, decisions, and every item left under "Needs you" from the last report. Also anything you can already see the queue will need tonight.
 3. **Ask once, as one short numbered list**: what to do, where, and why each one matters. The LAST item is always: "How long should I wait between cycles? (e.g. 1m, 5m, 15m)". Then WAIT for the owner's answer. This is the only time in the night you wait.
