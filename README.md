@@ -60,4 +60,4 @@ machines, and never touches anything on your never-touch list. Anything that con
 
 ## License
 
-MIT
+nightshift is free to use, change and share, but not to sell. The code is public. The exact terms are the MIT License plus the Commons Clause, in [LICENSE](LICENSE). Versions up to commit 57a3406 were under the plain MIT License and stay that way.
